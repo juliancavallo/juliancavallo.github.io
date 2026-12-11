@@ -1,48 +1,52 @@
-import {parseToJSON} from "/jsonToCSVParser.js";
+/* Optional enhancements. All content, navigation, and downloads work without JS. */
+const year = document.getElementById("year");
 
-document.querySelectorAll('.card-header').forEach(c => c.addEventListener('click', function (e) {
-    const expanding = e.currentTarget.ariaExpanded == "false";
-    
-}));
-
-function setTheme(themeName) {
-    localStorage.setItem('theme', themeName);
-    document.body.className = themeName;
+if (year) {
+  year.textContent = String(new Date().getFullYear());
 }
 
-function loadTheme() {
-    const localTheme = localStorage.getItem('theme');
-    
-    if (localTheme) {
-        setTheme(localTheme);
-    } else
-        setTheme("theme-turquoise");
-}
+const navigationLinks = [...document.querySelectorAll(".nav-links a")];
+const navigationSections = navigationLinks
+  .map((link) => document.querySelector(link.hash))
+  .filter(Boolean);
+const header = document.querySelector(".site-header");
+let updateScheduled = false;
 
+function updateCurrentSection() {
+  const readingLine = (header?.offsetHeight ?? 0) + 80;
+  let currentSection = null;
 
-async function loadExperience(){
-    const response = await fetch(
-        `https://docs.google.com/spreadsheets/d/e/2PACX-1vQD1kwfjpHFrgMuyIzgx8TA80lAgZlSR1OhLfY9NMgcCFX7BTaUaOmYTrGbIxfnx1PjY4ZChEQWfU08/pub?output=csv`);
-    
-    const csv = await response.text();
-    const json = parseToJSON(csv);
-
-    for (let i = 0; i < json.values.length; i++) {
-        const p = '<p>' + json.values[i] + '</p>';
-                
-        document.getElementById("experience").innerHTML += p;
+  for (const section of navigationSections) {
+    if (section.getBoundingClientRect().top <= readingLine) {
+      currentSection = section.id;
     }
+  }
 
+  // Contact can be shorter than the viewport; keep its navigation state accurate.
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+    currentSection = navigationSections.at(-1)?.id;
+  }
+
+  for (const link of navigationLinks) {
+    if (link.hash === `#${currentSection}`) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+
+  updateScheduled = false;
 }
 
-(function () {
-    loadTheme();
+function scheduleNavigationUpdate() {
+  if (!updateScheduled) {
+    updateScheduled = true;
+    window.requestAnimationFrame(updateCurrentSection);
+  }
+}
 
-    document.querySelectorAll(".theme-item").forEach(a => {
-        a.addEventListener("click", () => {
-            setTheme(a.name);
-        })
-    })
-
-    loadExperience();
-})();
+window.addEventListener("scroll", scheduleNavigationUpdate, { passive: true });
+window.addEventListener("resize", scheduleNavigationUpdate);
+window.addEventListener("pageshow", scheduleNavigationUpdate);
+document.fonts?.ready.then(scheduleNavigationUpdate);
+updateCurrentSection();
