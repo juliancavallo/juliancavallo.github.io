@@ -27,11 +27,14 @@
   color-scheme: light;
   --color-background: #f5f1ea;
   --color-surface: #e3dccf;
-  --color-text: #2f2b27;
+  --color-text: #283844;
   --color-muted: #6a655e;
-  --color-accent: #7a8b7a;
-  --color-accent-dark: #566856;
+  --color-accent: #b44931;
+  --color-active: #263c4a;
+  --color-accent-dark: #386790;
   --color-border: #cfc6b8;
+  --color-surface-muted: #625e57;
+  --color-surface-accent: #263c4a;
   --font-heading: "EB Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --space-1: 0.5rem;
@@ -46,6 +49,20 @@
   --section-column: minmax(0, 1fr) minmax(0, 2fr);
   --column-gap: clamp(2rem, 6vw, 6rem);
   --header-offset: 7rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #19232b;
+  --color-surface: #23323e;
+  --color-text: #eee9df;
+  --color-muted: #bdb8ad;
+  --color-accent: #ff9e85;
+  --color-active: #c4e1f8;
+  --color-accent-dark: #a4ccef;
+  --color-border: #536573;
+  --color-surface-muted: #c3beb3;
+  --color-surface-accent: #a4ccef;
 }
 
 *,
@@ -106,10 +123,10 @@ a {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 a:hover {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
   color: var(--color-accent-dark);
 }
 
@@ -155,12 +172,74 @@ strong {
 }
 
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 6.25rem;
   border-bottom: 1px solid var(--color-border);
   gap: var(--space-4);
+}
+
+.header-inner nav {
+  margin-left: auto;
+}
+
+.theme-toggle {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 62px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+
+.theme-toggle:hover .theme-track {
+  border-color: var(--color-accent-dark);
+}
+
+.theme-track::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-active);
+}
+
+[aria-checked="true"] .theme-track::before {
+  transform: translateX(30px);
+}
+
+.theme-track svg {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+[aria-checked="false"] .theme-track svg:first-child,
+[aria-checked="true"] .theme-track svg:last-child {
+  color: var(--color-background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-track::before { transition: transform 160ms ease; }
 }
 
 .wordmark {
@@ -176,7 +255,7 @@ strong {
 
 .wordmark span,
 .hero-period {
-  color: var(--color-accent-dark);
+  color: var(--color-accent);
 }
 
 .nav-links {
@@ -199,7 +278,7 @@ strong {
 .nav-links a[aria-current="location"] {
   color: var(--color-text);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-dark);
+  text-decoration-color: var(--color-accent);
   text-underline-offset: 0.6em;
 }
 
@@ -277,8 +356,8 @@ strong {
 }
 
 .button:hover {
-  border-color: var(--color-text);
-  background: var(--color-text);
+  border-color: var(--color-active);
+  background: var(--color-active);
   color: var(--color-background);
 }
 
@@ -452,8 +531,8 @@ strong {
 .expertise-band,
 .contact-section {
   /* Slightly deeper text tones retain AA contrast on the darker surface. */
-  --color-muted: #625e57;
-  --color-accent-dark: #516351;
+  --color-muted: var(--color-surface-muted);
+  --color-accent-dark: var(--color-surface-accent);
 }
 
 .expertise-band {
@@ -635,6 +714,12 @@ strong {
     width: 100%;
   }
 
+  .theme-toggle {
+    position: absolute;
+    top: var(--space-1);
+    right: 0;
+  }
+
   .nav-links {
     justify-content: space-between;
     gap: var(--space-1);
@@ -745,15 +830,22 @@ strong {
     scroll-behavior: auto;
   }
 
-  a {
+  a:hover {
     transition: none;
   }
 }
 
 @media print {
-  :root {
+  :root,
+  :root[data-theme] {
     --color-background: #fff;
     --color-surface: #fff;
+    --color-text: #283844;
+    --color-accent-dark: #386790;
+    --color-surface-muted: #444;
+    --color-surface-accent: #263c4a;
+    --color-border: #cfc6b8;
+    color-scheme: light;
     --color-muted: #444;
     --space-section: 2rem;
     --page-gutter: 0;

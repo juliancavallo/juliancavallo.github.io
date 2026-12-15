@@ -6,11 +6,11 @@
     .sans { font-family: 'Inter', Arial, sans-serif; font-weight: 400; }
   </style>
   <rect width="1200" height="630" fill="#F5F1EA"/>
-  <text x="76" y="90" class="serif" fill="#566856" font-size="48" letter-spacing="-4">jc.</text>
+  <text x="76" y="90" class="serif" fill="#386790" font-size="48" letter-spacing="-4">jc<tspan fill="#B44931">.</tspan></text>
   <path d="M76 118H1124M76 522H1124" fill="none" stroke="#CFC6B8"/>
-  <text x="76" y="198" class="sans" fill="#566856" font-size="17" letter-spacing="3">SENIOR SOFTWARE ENGINEER</text>
-  <text x="68" y="340" class="serif" fill="#2F2B27" font-size="142" letter-spacing="-5">Julian Cavallo<tspan fill="#566856">.</tspan></text>
-  <text x="76" y="420" class="serif" fill="#566856" font-size="42">Backend &amp; Distributed Systems</text>
+  <text x="76" y="198" class="sans" fill="#386790" font-size="17" letter-spacing="3">SENIOR SOFTWARE ENGINEER</text>
+  <text x="68" y="340" class="serif" fill="#283844" font-size="142" letter-spacing="-5">Julian Cavallo<tspan fill="#B44931">.</tspan></text>
+  <text x="76" y="420" class="serif" fill="#386790" font-size="42">Backend &amp; Distributed Systems</text>
   <text x="76" y="568" class="sans" fill="#6A655E" font-size="17">Buenos Aires, Argentina</text>
   <text x="1124" y="568" text-anchor="end" class="sans" fill="#6A655E" font-size="17">juliancavallo.github.io</text>
 </svg>

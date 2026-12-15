@@ -27,7 +27,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="app.js" defer></script>
   <script type="application/ld+json">
     {
@@ -54,7 +55,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="#top" aria-label="Julian Cavallo — back to top">jc<span>.</span></a>
+      <a class="wordmark" href="#top" aria-label="jc. Julian Cavallo — back to top">jc<span>.</span></a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
@@ -63,6 +64,17 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+        <span class="theme-track" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          </svg>
+        </span>
+      </button>
     </div>
   </header>
 
@@ -96,9 +108,9 @@
       <div class="about-copy">
         <p class="lead">I'm a Senior Software Engineer based in Buenos Aires, Argentina, with over 10 years of professional experience across industrial, enterprise, and financial software.</p>
         <p>I currently work in the banking industry, designing and developing high-volume transactional systems based on microservices and event-driven architectures.</p>
-        <p>What I enjoy most about technology is its ability to solve practical problems, improve processes, and automate repetitive work. For me, the goal is to make life easier for the people who use the software.</p>
-        <p>I approach technical decisions from the customer's perspective, starting with their needs and pain points. When comparing alternatives, I consider the trade-offs and potential bottlenecks of each approach to find the most suitable solution for the problem.</p>
-        <p>My interests include software architecture, distributed systems, software maintainability, and the integration of AI coding agents into modern engineering workflows.</p>
+        <p>What I enjoy most is making everyday tasks easier for customers. I start by looking at where they lose time or repeat work, then weigh the trade-offs of each approach, including where it might introduce a new bottleneck.</p>
+        <p>I earned my Systems Analyst degree at Universidad Abierta Interamericana, where I'm now pursuing a bachelor's degree in Information Technology Management. The program's focus on management helps me connect engineering decisions to product goals. When considering a new feature, I ask what it would change for customers and how that change would benefit the business.</p>
+        <p>I see that perspective becoming more valuable as AI takes on more of the implementation work. When I work with coding agents, my role includes defining the problem, coordinating tasks, and reviewing how the pieces fit together. I look at whether the result meets the customer's needs and whether the team can maintain it over time.</p>
         <div class="credential">
           <span class="eyebrow">English proficiency</span>
           <p>Cambridge English <span aria-hidden="true">/</span> <strong>C1 Advanced</strong></p>
@@ -137,7 +149,12 @@
           <article aria-labelledby="tupaca-title">
             <h3 id="tupaca-title">Tupaca</h3>
             <p class="role">Senior Software Developer</p>
-            <p>Development of billing systems for The Walt Disney Company, using .NET Core, SQL Server, MySQL, React, AngularJS, Docker, Kubernetes, and Azure DevOps.</p>
+            <ul class="responsibilities">
+              <li>Built new features and maintained internal applications that employees at The Walt Disney Company used to bill advertisers.</li>
+              <li>Developed backend functionality in .NET Core with SQL Server and MySQL, and built billing interfaces in React and AngularJS.</li>
+              <li>Helped choose technologies and shape the application architecture, reviewed code, and led Scrum ceremonies.</li>
+              <li>Worked with unit tests and used Docker, Kubernetes, and Azure DevOps in the development workflow.</li>
+            </ul>
           </article>
         </li>
         <li class="experience-entry">
@@ -146,8 +163,14 @@
           </div>
           <article aria-labelledby="telectronica-title">
             <h3 id="telectronica-title">Telectronica</h3>
-            <p class="role">Semi-Senior / Junior Software Developer</p>
-            <p>Development of RFID-based asset management applications using C#, ASP.NET MVC, Entity Framework, SQL Server, and JavaScript.</p>
+            <p class="role">Semi-Senior Software Developer</p>
+            <ul class="responsibilities">
+              <li>Built RFID applications for clients in healthcare, food production, and clothing retail. They used the software to track returnable assets, clothing, furniture, and medication.</li>
+              <li>Helped integrate RFID readers and scanning tunnels with the software. The applications processed tag reads to show asset movements in real time, generate traceability reports, and support audits.</li>
+              <li>Developed the web applications using C#, ASP.NET MVC, Entity Framework, SQL Server, and JavaScript.</li>
+              <li>Met with clients on site and remotely to define new initiatives and independently deployed RFID systems at client sites.</li>
+              <li>Joined as a Junior Software Developer and was promoted to Semi-Senior in July 2019. Took ownership of several systems, became their primary technical contact, and contributed to architectural decisions.</li>
+            </ul>
           </article>
         </li>
         <li class="experience-entry">
@@ -157,7 +180,11 @@
           <article aria-labelledby="sistemas-title">
             <h3 id="sistemas-title">Sistemas de Codificación S.A.</h3>
             <p class="role">Junior Software Developer</p>
-            <p>Development of industrial desktop and web applications for barcode labeling systems, including embedded IoT module programming and printer integrations.</p>
+            <ul class="responsibilities">
+              <li>Developed desktop and web applications to automate barcode labeling on production lines.</li>
+              <li>Programmed embedded IoT modules that received a signal as each product approached the labeling arm, then triggered the applicator using configured settings for force and airflow.</li>
+              <li>Integrated label printers with the software and built desktop tools with Windows Forms. Development involved both C# and C++.</li>
+            </ul>
           </article>
         </li>
       </ol>
