@@ -9,7 +9,7 @@
   function applyTheme() {
     const theme = preference === "system" ? (system.matches ? "dark" : "light") : preference;
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#19232B" : "#F5F1EA";
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#19232B" : "#f7f8f9";
     if (toggle) {
       toggle.setAttribute("aria-checked", String(theme === "dark"));
       toggle.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";

@@ -25,16 +25,16 @@
 
 :root {
   color-scheme: light;
-  --color-background: #f5f1ea;
-  --color-surface: #e3dccf;
+  --color-background: #f7f8f9;
+  --color-surface: #e9edf0;
   --color-text: #283844;
-  --color-muted: #6a655e;
-  --color-accent: #b44931;
-  --color-active: #263c4a;
-  --color-accent-dark: #386790;
-  --color-border: #cfc6b8;
-  --color-surface-muted: #625e57;
-  --color-surface-accent: #263c4a;
+  --color-muted: #5a6670;
+  --color-accent: #456784;
+  --color-active: #3c5972;
+  --color-accent-dark: #456784;
+  --color-border: #ced2d5;
+  --color-surface-muted: #4f5c66;
+  --color-surface-accent: #3c5972;
   --font-heading: "EB Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --space-1: 0.5rem;
@@ -57,12 +57,12 @@
   --color-surface: #23323e;
   --color-text: #eee9df;
   --color-muted: #bdb8ad;
-  --color-accent: #ff9e85;
-  --color-active: #c4e1f8;
-  --color-accent-dark: #a4ccef;
+  --color-accent: var(--color-accent-dark);
+  --color-active: #f7f1e5;
+  --color-accent-dark: #e2d3b9;
   --color-border: #536573;
   --color-surface-muted: #c3beb3;
-  --color-surface-accent: #a4ccef;
+  --color-surface-accent: #e2d3b9;
 }
 
 *,
@@ -841,10 +841,10 @@ strong {
     --color-background: #fff;
     --color-surface: #fff;
     --color-text: #283844;
-    --color-accent-dark: #386790;
+    --color-accent-dark: #456784;
     --color-surface-muted: #444;
-    --color-surface-accent: #263c4a;
-    --color-border: #cfc6b8;
+    --color-surface-accent: #3c5972;
+    --color-border: #ced2d5;
     color-scheme: light;
     --color-muted: #444;
     --space-section: 2rem;
